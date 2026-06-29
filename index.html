@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1C2A24">
+<title>8-Week Plan · Lean Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF6; --ink:#1C2A24; --ink-soft:#3A4A42;
+    --muted:#8A9590; --line:#E7E4DA; --card:#FFFFFF;
+    --kiwi:#74A82C; --kiwi-deep:#5B8722;
+    --clay:#C9742E; --gold:#D9A441; --teal:#4F8A78;
+    --shadow:0 1px 2px rgba(28,42,36,.04),0 8px 24px rgba(28,42,36,.05);
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--paper); color:var(--ink);
+    line-height:1.5; padding:0 0 64px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+  .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+
+  /* ---- Header ---- */
+  header{padding:34px 0 18px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--kiwi-deep);font-weight:500;margin-bottom:10px}
+  h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(30px,8vw,46px);
+    line-height:1.02;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--kiwi-deep)}
+  .stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+  .stat{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  .stat b{color:var(--ink);font-weight:700}
+
+  /* ---- Nav ---- */
+  nav{position:sticky;top:0;z-index:20;background:rgba(251,250,246,.88);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);padding:12px 0;margin-top:8px}
+  .nav-row{display:flex;align-items:center;gap:8px;overflow-x:auto;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-row::-webkit-scrollbar{display:none}
+  .nav-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--muted);flex:none;padding-right:2px}
+  .chip{flex:none;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    border-radius:9px;padding:7px 11px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .chip:hover{border-color:var(--kiwi)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .nav-row + .nav-row{margin-top:8px}
+  .day-chip[aria-pressed="true"]{background:var(--kiwi);border-color:var(--kiwi);color:#fff}
+  .date-label{font-family:'Fraunces',serif;font-size:18px;margin:18px 0 2px}
+  .date-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);
+    letter-spacing:.04em;text-transform:uppercase}
+
+  /* ---- Macro panel (signature) ---- */
+  .panel{background:var(--ink);color:var(--paper);border-radius:var(--r);
+    padding:20px 20px 22px;margin:16px 0 22px;box-shadow:var(--shadow)}
+  .panel-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+  .kcal{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:38px;
+    line-height:1;letter-spacing:-.02em}
+  .kcal small{font-size:14px;font-weight:400;color:#A9B5AE;margin-left:4px}
+  .kcal-target{font-family:'JetBrains Mono',monospace;font-size:12px;color:#A9B5AE;text-align:right}
+  .kcal-target b{color:var(--paper)}
+  .kbar{height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:12px 0 18px}
+  .kbar i{display:block;height:100%;background:var(--kiwi);border-radius:99px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+  .macros{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .macro .mlabel{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#A9B5AE;margin-bottom:6px}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .macro .mval{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:19px}
+  .macro .mval span{font-size:11px;font-weight:400;color:#A9B5AE}
+  .mbar{height:5px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:7px}
+  .mbar i{display:block;height:100%;border-radius:99px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+
+  /* ---- Meal cards ---- */
+  .meal{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:16px 16px 14px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .meal-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .time{font-family:'JetBrains Mono',monospace;font-size:11px;color:#fff;background:var(--ink-soft);
+    border-radius:6px;padding:3px 7px;flex:none}
+  .slot-name{font-family:'Fraunces',serif;font-size:17px;font-weight:500;flex:1}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+  .meal-name{font-size:15px;font-weight:500;margin-bottom:2px}
+  .meal-detail{font-size:13px;color:var(--ink-soft);margin-bottom:12px}
+  .meal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .meal-macros{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);
+    display:flex;gap:10px;flex-wrap:wrap}
+  .meal-macros b{color:var(--ink)}
+  .meal-macros .pk{color:var(--clay)} .meal-macros .fk{color:var(--gold)} .meal-macros .ck{color:var(--kiwi-deep)}
+  .swap{position:relative;flex:none}
+  select{appearance:none;-webkit-appearance:none;font-family:'Inter',sans-serif;font-size:13px;
+    font-weight:500;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;
+    padding:8px 30px 8px 12px;cursor:pointer;max-width:170px}
+  select:focus-visible{outline:2px solid var(--kiwi);outline-offset:1px}
+  .swap::after{content:"⇅";position:absolute;right:11px;top:50%;transform:translateY(-50%);
+    font-size:12px;color:var(--kiwi-deep);pointer-events:none}
+
+  /* ---- Sections ---- */
+  .sec-title{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);margin:30px 0 14px;
+    display:flex;align-items:center;gap:10px}
+  .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .export{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:18px;box-shadow:var(--shadow)}
+  .export p{font-size:13px;color:var(--ink-soft);margin-bottom:14px}
+  .field{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  label.f{font-size:13px;font-weight:500}
+  input[type=date]{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+  input[type=date]:focus-visible{outline:2px solid var(--kiwi);outline-offset:1px}
+  .btn{font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:#fff;
+    background:var(--kiwi-deep);border:none;border-radius:10px;padding:11px 18px;cursor:pointer;
+    transition:.15s;display:inline-flex;align-items:center;gap:8px}
+  .btn:hover{background:var(--kiwi)}
+  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .hint{font-size:12px;color:var(--muted);margin-top:10px}
+
+  .guide{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+  .guide h3{font-family:'Fraunces',serif;font-size:16px;font-weight:500;margin:0 0 4px}
+  .guide-item{padding:11px 0;border-bottom:1px dashed var(--line)}
+  .guide-item:last-child{border-bottom:none;padding-bottom:0}
+  .guide-item p{font-size:13px;color:var(--ink-soft);margin-top:3px}
+  .wk{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--kiwi-deep);font-weight:700;letter-spacing:.05em}
+
+  footer{margin-top:28px;font-size:11px;color:var(--muted);text-align:center;line-height:1.7}
+
+  @media (max-width:420px){
+    .macros{gap:10px}
+    .macro .mval{font-size:17px}
+    select{max-width:140px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">8-Week Lean Build · Bay of Plenty</div>
+    <h1>Eat to <em>uncover</em><br>what's already there.</h1>
+    <div class="stats">
+      <span class="stat"><b>95</b> kg</span>
+      <span class="stat"><b>193</b> cm</span>
+      <span class="stat">~<b>19</b>% bf</span>
+      <span class="stat">target <b>2,600</b> kcal</span>
+      <span class="stat"><b>205</b>P · <b>80</b>F · <b>265</b>C</span>
+    </div>
+  </header>
+</div>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-row" id="weekNav"><span class="nav-label">Week</span></div>
+    <div class="nav-row" id="dayNav"><span class="nav-label">Day</span></div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="date-label" id="dateLabel">Monday</div>
+  <div class="date-sub" id="dateSub">Week 1</div>
+
+  <!-- Macro panel -->
+  <div class="panel" aria-live="polite">
+    <div class="panel-top">
+      <div class="kcal"><span id="kcalNow">0</span><small>kcal</small></div>
+      <div class="kcal-target">of <b>2,600</b><br>target</div>
+    </div>
+    <div class="kbar"><i id="kbar" style="width:0%"></i></div>
+    <div class="macros">
+      <div class="macro">
+        <div class="mlabel"><span class="dot" style="background:var(--clay)"></span>Protein</div>
+        <div class="mval"><span id="pNow">0</span><span> / 205g</span></div>
+        <div class="mbar"><i id="pbar" style="width:0%;background:var(--clay)"></i></div>
+      </div>
+      <div class="macro">
+        <div class="mlabel"><span class="dot" style="background:var(--gold)"></span>Fat</div>
+        <div class="mval"><span id="fNow">0</span><span> / 80g</span></div>
+        <div class="mbar"><i id="fbar" style="width:0%;background:var(--gold)"></i></div>
+      </div>
+      <div class="macro">
+        <div class="mlabel"><span class="dot" style="background:var(--kiwi)"></span>Carbs</div>
+        <div class="mval"><span id="cNow">0</span><span> / 265g</span></div>
+        <div class="mbar"><i id="cbar" style="width:0%;background:var(--kiwi)"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="meals"></div>
+
+  <!-- Export -->
+  <div class="sec-title">Send to your phone</div>
+  <div class="export">
+    <p>Download a calendar file for all 8 weeks, then open it once on your phone to add every meal to Google Calendar — with macros in each event. It syncs automatically after that.</p>
+    <div class="field">
+      <label class="f" for="startDate">Start date</label>
+      <input type="date" id="startDate">
+      <button class="btn" id="dlBtn">⬇ Download calendar (.ics)</button>
+    </div>
+    <div class="hint">Tip: pick a Monday so the weekly rotation lines up. On iPhone, tap the file → Add All. On Android, import it in Google Calendar settings.</div>
+  </div>
+
+  <!-- Guidance -->
+  <div class="sec-title">How to run the 8 weeks</div>
+  <div class="guide">
+    <div class="guide-item">
+      <span class="wk">WEEKS 1–3</span> · Settle in
+      <p>Hold 2,600 kcal. Weigh in 2–3 mornings a week and average it. Aim for ~0.4–0.5 kg/week down. Hitting protein matters more than nailing carbs to the gram.</p>
+    </div>
+    <div class="guide-item">
+      <span class="wk">WEEK 4</span> · Diet break
+      <p>If energy, sleep or surf sessions are flagging, eat at maintenance (~3,000 kcal — add a snack and bigger carb portions) for 3–5 days. It protects muscle and resets hunger hormones, then resume.</p>
+    </div>
+    <div class="guide-item">
+      <span class="wk">WEEKS 5–7</span> · Push the line
+      <p>Back to 2,600. If the scale stalls 10+ days, trim one snack (~250 kcal) rather than slashing meals — keep protein high to hold muscle through Push / Lower / Pull.</p>
+    </div>
+    <div class="guide-item">
+      <span class="wk">WEEK 8</span> · Reassess
+      <p>You should be near 14–15% and showing abs in normal light. Decide: hold here and eat at maintenance, or run one more block. Either way, ease calories back up gradually.</p>
+    </div>
+    <div class="guide-item">
+      <span class="wk">TRAINING & SURF DAYS</span>
+      <p>On heavy lower days or long surfs, lean toward the higher-carb swaps (rice, potato, pasta, noodle options) and add the second snack. Rest days, the single snack is plenty.</p>
+    </div>
+  </div>
+
+  <footer>
+    Built for Vincent · Liquid Pictures · Mount Maunganui<br>
+    Macros are estimates — adjust portions ±10% to your hunger and the scale. Not medical advice.
+  </footer>
+</div>
+
+<script>
+/* ---------------- FOOD LIBRARY ---------------- */
+const SLOTS = [
+  {id:'bf', name:'Breakfast', time:'07:00', icon:'🥣'},
+  {id:'am', name:'Morning snack', time:'10:00', icon:'🍎'},
+  {id:'ln', name:'Lunch', time:'13:00', icon:'🥗'},
+  {id:'pm', name:'Afternoon snack', time:'16:00', icon:'🥤'},
+  {id:'dn', name:'Dinner', time:'19:00', icon:'🍽'},
+];
+
+// macros: kcal, p(rotein g), f(at g), c(arbs g)
+const FOODS = {
+  bf:[
+    {id:'b1',name:'Greek yoghurt bowl',detail:'250g Greek yoghurt · 60g oats · 100g berries · honey',k:520,p:38,f:14,c:60,e:'quick'},
+    {id:'b3',name:'Protein overnight oats',detail:'60g oats · 35g whey · 250ml milk · banana',k:540,p:45,f:10,c:68,e:'quick'},
+    {id:'b2',name:'Eggs, avo & toast',detail:'3 eggs · 2 wholegrain toast · ½ avocado',k:540,p:30,f:30,c:38,e:'cook'},
+    {id:'b4',name:'Cottage cheese toast',detail:'250g cottage cheese · 2 wholegrain toast · tomato',k:470,p:40,f:14,c:44,e:'quick'},
+    {id:'b5',name:'Smoked salmon bagel',detail:'wholemeal bagel · 80g smoked salmon · light cream cheese',k:480,p:32,f:13,c:56,e:'quick'},
+  ],
+  am:[
+    {id:'a1',name:'Whey shake & apple',detail:'35g whey · 1 apple',k:250,p:28,f:3,c:28,e:'quick'},
+    {id:'a2',name:'Yoghurt & almonds',detail:'200g Greek yoghurt · 20g almonds',k:280,p:22,f:14,c:16,e:'quick'},
+    {id:'a3',name:'Cottage cheese & crackers',detail:'150g cottage cheese · 3 wholegrain crackers',k:240,p:24,f:6,c:22,e:'quick'},
+    {id:'a4',name:'Protein bar & banana',detail:'1 protein bar · small banana',k:300,p:22,f:8,c:34,e:'quick'},
+    {id:'a5',name:'Boiled eggs & rice cakes',detail:'2 eggs · 2 rice cakes',k:270,p:18,f:12,c:22,e:'quick'},
+  ],
+  ln:[
+    {id:'l1',name:'Chicken rice bowl',detail:'180g chicken breast · 180g rice · veg · olive oil',k:680,p:54,f:18,c:68,e:'cook'},
+    {id:'l4',name:'Chicken & kūmara',detail:'180g chicken · 250g roast kūmara · greens · oil',k:680,p:52,f:18,c:66,e:'cook'},
+    {id:'l2',name:'Tuna & hummus wrap',detail:'1 can tuna · large wholegrain wrap · salad · 30g hummus',k:600,p:46,f:16,c:60,e:'quick'},
+    {id:'l3',name:'Salmon & quinoa',detail:'150g salmon · 180g quinoa · greens',k:690,p:46,f:26,c:60,e:'cook'},
+    {id:'l6',name:'Lentil & feta bowl',detail:'200g lentils · 60g feta · grains · roast veg',k:640,p:38,f:22,c:70,e:'cook'},
+    {id:'l5',name:'Pork & noodle salad',detail:'150g pork loin · 180g rice noodles · veg  ·  red meat',k:660,p:48,f:18,c:70,e:'cook'},
+  ],
+  pm:[
+    {id:'p1',name:'Whey & banana shake',detail:'35g whey · banana · 200ml milk',k:330,p:35,f:6,c:38,e:'quick'},
+    {id:'p2',name:'Yoghurt & granola',detail:'200g Greek yoghurt · 40g granola',k:330,p:24,f:9,c:38,e:'quick'},
+    {id:'p3',name:'Cottage cheese & fruit',detail:'150g cottage cheese · 3 crackers · apple',k:320,p:24,f:6,c:44,e:'quick'},
+    {id:'p4',name:'Eggs & rice cakes',detail:'3 boiled eggs · 2 rice cakes',k:320,p:22,f:16,c:22,e:'quick'},
+    {id:'p5',name:'Hummus, veg & pita',detail:'50g hummus · veg sticks · wholemeal pita',k:330,p:12,f:12,c:44,e:'quick'},
+  ],
+  dn:[
+    {id:'d1',name:'Chicken thigh & potato',detail:'200g chicken thigh · 250g potato · greens · oil',k:740,p:52,f:28,c:64,e:'cook'},
+    {id:'d2',name:'White fish & potato',detail:'220g hoki/snapper · 250g potato · veg · butter',k:660,p:50,f:18,c:70,e:'cook'},
+    {id:'d3',name:'Salmon & rice',detail:'180g salmon · 180g rice · broccoli',k:760,p:50,f:30,c:70,e:'cook'},
+    {id:'d4',name:'Prawn noodle stir-fry',detail:'200g prawns · 180g noodles · veg · oil',k:700,p:46,f:18,c:78,e:'cook'},
+    {id:'d6',name:'Chicken pasta',detail:'180g chicken breast · 80g pasta · tomato · parmesan',k:720,p:56,f:16,c:78,e:'cook'},
+    {id:'d5',name:'Pork & pasta',detail:'180g pork loin · 80g pasta · tomato · veg  ·  red meat',k:740,p:52,f:20,c:78,e:'cook'},
+  ],
+};
+
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+// Default Mon–Sun rotation (variety, red meat kept occasional)
+const ROTATION = [
+  {bf:'b1',am:'a1',ln:'l1',pm:'p2',dn:'d1'}, // Mon
+  {bf:'b3',am:'a2',ln:'l3',pm:'p1',dn:'d2'}, // Tue
+  {bf:'b2',am:'a3',ln:'l4',pm:'p3',dn:'d4'}, // Wed
+  {bf:'b4',am:'a4',ln:'l2',pm:'p1',dn:'d3'}, // Thu
+  {bf:'b5',am:'a1',ln:'l1',pm:'p2',dn:'d6'}, // Fri
+  {bf:'b3',am:'a5',ln:'l6',pm:'p4',dn:'d4'}, // Sat
+  {bf:'b1',am:'a2',ln:'l3',pm:'p3',dn:'d2'}, // Sun
+];
+
+/* ---------------- STATE ---------------- */
+const TARGET = {k:2600,p:205,f:80,c:265};
+let plan = ROTATION.map(d => ({...d}));   // editable, per weekday
+let curDay = 0;                            // 0–6
+let curWeek = 1;                           // 1–8
+const foodById = (slot,id) => FOODS[slot].find(o=>o.id===id);
+
+/* ---------------- NAV BUILD ---------------- */
+const weekNav = document.getElementById('weekNav');
+for(let w=1; w<=8; w++){
+  const b=document.createElement('button');
+  b.className='chip'; b.textContent='W'+w; b.setAttribute('aria-pressed', w===1);
+  b.onclick=()=>{curWeek=w; syncNav(); render();};
+  weekNav.appendChild(b);
+}
+const dayNav = document.getElementById('dayNav');
+DAYS.forEach((d,i)=>{
+  const b=document.createElement('button');
+  b.className='chip day-chip'; b.textContent=d.slice(0,3); b.setAttribute('aria-pressed', i===0);
+  b.onclick=()=>{curDay=i; syncNav(); render();};
+  dayNav.appendChild(b);
+});
+function syncNav(){
+  [...weekNav.querySelectorAll('.chip')].forEach((b,i)=>b.setAttribute('aria-pressed', i+1===curWeek));
+  [...dayNav.querySelectorAll('.chip')].forEach((b,i)=>b.setAttribute('aria-pressed', i===curDay));
+}
+
+/* ---------------- RENDER ---------------- */
+function startDateObj(){
+  const v=document.getElementById('startDate').value;
+  if(!v) return null;
+  const [y,m,d]=v.split('-').map(Number);
+  return new Date(y,m-1,d);
+}
+function render(){
+  // date label
+  document.getElementById('dateLabel').textContent = DAYS[curDay];
+  const start = startDateObj();
+  let sub = 'Week '+curWeek;
+  if(start){
+    const dt=new Date(start); dt.setDate(dt.getDate()+(curWeek-1)*7+curDay);
+    sub += ' · ' + dt.toLocaleDateString('en-NZ',{day:'numeric',month:'short',year:'numeric'});
+  }
+  document.getElementById('dateSub').textContent = sub;
+
+  // meals
+  const wrap=document.getElementById('meals'); wrap.innerHTML='';
+  let tot={k:0,p:0,f:0,c:0};
+  SLOTS.forEach(slot=>{
+    const chosenId = plan[curDay][slot.id];
+    const food = foodById(slot.id, chosenId);
+    tot.k+=food.k; tot.p+=food.p; tot.f+=food.f; tot.c+=food.c;
+
+    const opts = FOODS[slot.id].map(o=>
+      `<option value="${o.id}" ${o.id===chosenId?'selected':''}>${o.name} · ${o.k}kcal</option>`).join('');
+
+    const el=document.createElement('div'); el.className='meal';
+    el.innerHTML=`
+      <div class="meal-head">
+        <span class="time">${slot.time}</span>
+        <span class="slot-name">${slot.icon} ${slot.name}</span>
+        <span class="tag">${food.e==='cook'?'cook':'quick'}</span>
+      </div>
+      <div class="meal-name">${food.name}</div>
+      <div class="meal-detail">${food.detail}</div>
+      <div class="meal-foot">
+        <div class="meal-macros">
+          <span><b>${food.k}</b> kcal</span>
+          <span class="pk"><b>${food.p}</b>P</span>
+          <span class="fk"><b>${food.f}</b>F</span>
+          <span class="ck"><b>${food.c}</b>C</span>
+        </div>
+        <div class="swap">
+          <select aria-label="Swap ${slot.name}" data-slot="${slot.id}">${opts}</select>
+        </div>
+      </div>`;
+    wrap.appendChild(el);
+  });
+
+  // wire swaps
+  wrap.querySelectorAll('select').forEach(sel=>{
+    sel.onchange=e=>{ plan[curDay][e.target.dataset.slot]=e.target.value; render(); };
+  });
+
+  // panel
+  const pct=(n,t)=>Math.min(100,Math.round(n/t*100));
+  document.getElementById('kcalNow').textContent = tot.k.toLocaleString();
+  document.getElementById('pNow').textContent = tot.p;
+  document.getElementById('fNow').textContent = tot.f;
+  document.getElementById('cNow').textContent = tot.c;
+  document.getElementById('kbar').style.width = pct(tot.k,TARGET.k)+'%';
+  document.getElementById('pbar').style.width = pct(tot.p,TARGET.p)+'%';
+  document.getElementById('fbar').style.width = pct(tot.f,TARGET.f)+'%';
+  document.getElementById('cbar').style.width = pct(tot.c,TARGET.c)+'%';
+}
+
+/* ---------------- CALENDAR EXPORT ---------------- */
+function pad(n){return String(n).padStart(2,'0');}
+function fmtDT(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';}
+function icsEscape(s){return s.replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');}
+
+function buildICS(){
+  const start = startDateObj();
+  if(!start){ alert('Pick a start date first (a Monday works best).'); return null; }
+  const stamp = fmtDT(new Date());
+  let out = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Liquid Pictures//8-Week Meal Plan//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  for(let w=0; w<8; w++){
+    for(let d=0; d<7; d++){
+      const dayDate=new Date(start); dayDate.setDate(dayDate.getDate()+w*7+d);
+      SLOTS.forEach(slot=>{
+        const food=foodById(slot.id, plan[d][slot.id]);
+        const [hh,mm]=slot.time.split(':').map(Number);
+        const s=new Date(dayDate); s.setHours(hh,mm,0,0);
+        const e=new Date(s); e.setMinutes(e.getMinutes()+30);
+        const uid='w'+w+'d'+d+slot.id+'@liquidpictures.meal';
+        out.push('BEGIN:VEVENT',
+          'UID:'+uid,
+          'DTSTAMP:'+stamp,
+          'DTSTART:'+fmtDT(s),
+          'DTEND:'+fmtDT(e),
+          'SUMMARY:'+icsEscape(slot.icon+' '+slot.name+' — '+food.name),
+          'DESCRIPTION:'+icsEscape(food.k+' kcal  ·  '+food.p+'P / '+food.f+'F / '+food.c+'C\n'+food.detail),
+          'END:VEVENT');
+      });
+    }
+  }
+  out.push('END:VCALENDAR');
+  return out.join('\r\n');
+}
+
+document.getElementById('dlBtn').onclick=()=>{
+  const ics=buildICS(); if(!ics) return;
+  const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='8-week-meal-plan.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+/* default start = next Monday */
+(function(){
+  const t=new Date(); const day=t.getDay(); const add=((8-day)%7)||7;
+  t.setDate(t.getDate()+add);
+  document.getElementById('startDate').value = t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
+  document.getElementById('startDate').onchange=render;
+})();
+
+render();
+</script>
+</body>
+</html>
